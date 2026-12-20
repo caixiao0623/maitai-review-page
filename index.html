@@ -32,29 +32,39 @@ textarea,.box{display:block;background:white;border:1px solid #ddd5c7;border-rad
 .box strong{display:block;font-size:20px;user-select:text;-webkit-user-select:text}
 .bar{display:flex;justify-content:space-between;border-bottom:2px solid #ded6c6}
 .bar button{font-size:15px;padding:4px}
-.active,#swap{color:#bd301b;border-bottom:3px solid}
+#swap{color:#bd301b;border-bottom:3px solid}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .grid button{padding:0;min-width:0}
 .grid img{width:100%;border-radius:10px;display:block}
-#modal,#msg{position:fixed;color:white;text-align:center;background:#141311f5}
-#modal{top:0;left:0;width:100%;height:100%;overflow:auto;padding:5vh 15px}
-#modal img{display:block;margin:auto;max-width:100%;max-height:64vh;-webkit-touch-callout:default}
+#msg{position:fixed;color:white;text-align:center;background:#141311f5}
 #msg{bottom:10%;left:50%;transform:translateX(-50%);width:85%;max-width:420px;border-radius:14px;padding:14px;pointer-events:none}
 [hidden]{display:none!important}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
 .appbtn{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 4px;background:#fff;border:1px solid #ddd5c7;border-radius:20px;font-size:16px}
 .appicon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
-.appicon svg{width:40px;height:40px}
-.wx{background:#07c160}.xhs{background:#ff2442;font-size:17px;letter-spacing:1px}.dp{background:#ff6633;font-size:26px}
 #guide{position:fixed;inset:0;background:rgba(20,19,17,.94);color:#fff;z-index:50;padding:24px;text-align:left}
 #guide .arrow{position:absolute;top:6px;right:18px;font-size:64px;line-height:1;color:#ffcf3f}
 #guide h3{margin-top:90px;font-size:26px}
 #guide p{color:#fff;font-size:19px;line-height:1.7}
 #guide button{background:#d9361c;color:#fff;border-radius:14px;padding:14px 28px;margin-top:18px}
 .line div{overflow-wrap:anywhere;min-width:0}.box strong{white-space:pre-wrap}
+
+.apps{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.appbtn{font-size:clamp(14px,4vw,16px);padding:18px 0;white-space:nowrap}
+.appicon{width:60px;height:60px;object-fit:cover}
+.bar{align-items:center;border:0}
+section{padding:18px 0 8px;border-top:1px solid #ded6c6}
+section h3{display:flex;align-items:center;margin:0;gap:10px}
+section h3 b{background:#20201d;color:#fff;border-radius:50%;width:26px;text-align:center;font:700 15px/26px Arial}
+#swap{border:0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-bottom:16px}
+.grid img{height:auto;aspect-ratio:3/4;object-fit:cover;-webkit-touch-callout:default}
+.grid a{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ded6c6;border-radius:12px;background:white;margin-top:6px;font-size:15px}
+.grid svg{width:18px}
+#guide{overflow:auto;top:0;left:0;width:100%;height:100%}
+#msg{z-index:60}
 </style>
 <main id="app"></main>
-<div id="modal" hidden><button id="close">关闭大图 ×</button><img id="large" alt="所选大图"><div>长按图片，选择保存到相册</div>没有保存选项？点右上角在浏览器打开，再长按图片。请确认相册权限已开启。</div>
 <div id="msg" hidden role="status"></div>
-<div id="guide" hidden><div class="arrow">↗</div><h3>在浏览器打开后就能跳小红书</h3><p>1. 点右上角「…」<br>2. 选择「在浏览器打开」</p><p>到了浏览器，页面会自动回到这一步，再点一次红色按钮打开小红书 App。</p><button id="guideClose">知道了</button></div>
+<div id="guide" hidden><div class="arrow">↗</div><h3>去浏览器打开小红书</h3><p>1. 点右上角「…」<br>2. 选择「在浏览器打开」</p><p>回到「去发布」后，再点红色按钮。若显示首页，请点「写评价 / 发帖」→「小红书」。</p><button id="guideClose">知道了</button></div>
 <script src="config.js"></script><script src="drafts.js"></script><script src="app.js"></script></html>
