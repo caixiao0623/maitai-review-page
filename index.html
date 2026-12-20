@@ -26,6 +26,13 @@ nav{padding-top:18px;border-bottom:1px solid #ddd6c7}
 h2{font-size:28px;margin:24px 0 14px}h3{margin:25px 0 12px}
 .primary,.secondary{display:block;width:100%;padding:14px;border-radius:14px;text-align:center;margin:12px 0;font-size:18px}
 .secondary{background:#24221f;color:white}
+#publish{padding-bottom:18px}
+.launch-hint{color:#39332d;margin:0 0 10px}
+#publish .primary{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;min-height:56px}
+#publish .primary:after{content:"";width:12px;height:12px;border-top:2px solid;border-right:2px solid;background:linear-gradient(135deg,transparent 45%,currentColor 45% 56%,transparent 56%)}
+.launch-help{font-size:14px;margin:9px 0 0}
+#launchStatus{margin-top:10px;padding:10px 14px;font-size:14px}
+#launchStatus:not([hidden])+.launch-help{display:none}
 .line{gap:12px;padding:12px 0}.line svg{flex:none}
 .line b{color:#807669}
 textarea,.box{display:block;background:white;border:1px solid #ddd5c7;border-radius:14px;padding:16px;font:inherit;width:100%;overflow-wrap:anywhere}
@@ -66,5 +73,5 @@ section h3 b{background:#20201d;color:#fff;border-radius:50%;width:26px;text-ali
 </style>
 <main id="app"></main>
 <div id="msg" hidden role="status"></div>
-<div id="guide" hidden><div class="arrow">↗</div><h3>去浏览器打开小红书</h3><p>1. 点右上角「…」<br>2. 选择「在浏览器打开」</p><p>回到「去发布」后，再点红色按钮。若显示首页，请点「写评价 / 发帖」→「小红书」。</p><button id="guideClose">知道了</button></div>
-<script src="config.js"></script><script src="drafts.js"></script><script src="app.js"></script></html>
+<div id="guide" hidden><div class="arrow">↗</div><h3>去浏览器打开小红书</h3><p>1. 点右上角「…」<br>2. 选择「在浏览器打开」</p><p>在浏览器里，点页面顶部的「打开小红书 App」。若显示首页，请先点「写评价 / 发帖」→「小红书」。</p><button id="guideClose">知道了</button></div>
+<script src="config.js"></script><script src="drafts.js"></script><script src="app.js?v=9"></script></html>
