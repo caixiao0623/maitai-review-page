@@ -63,12 +63,12 @@ function wifi(){
  on('copy',()=>copy(gym.password,'密码'))
 }
 function identity(){
- show(btn('new','我是新会员')+btn('old','我是老用户','secondary'),home,'写评价 / 发帖')
- on('new',()=>start('dianping'));on('old',platform)
-}
-function platform(){
- show(btn('red','小红书')+btn('moments','朋友圈','secondary'),identity,'选择发布平台')
- for(const k of ['red','moments'])on(k,()=>start(k))
+ const wxIcon='<span class="appicon wx"><svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M8.5 4C5 4 2 6.5 2 9.7c0 1.8 1 3.4 2.6 4.4L4 17l3-1.6c.5.1 1 .2 1.5.2h.4A6.2 6.2 0 0 1 8.7 13c0-3.2 2.9-5.8 6.5-5.8h.3C14.6 5.3 11.8 4 8.5 4Zm-2 4.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm4.5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM15.2 8.6c-3.1 0-5.6 2.1-5.6 4.8s2.5 4.8 5.6 4.8c.5 0 .9-.1 1.4-.2l2.6 1.4-.5-2.5c1.3-.9 2.1-2.2 2.1-3.5 0-2.7-2.5-4.8-5.6-4.8Zm-1.9 3.7a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm3.9 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg></span>'
+ show('<div class="apps">'+
+ '<button class="appbtn" id="moments">'+wxIcon+'微信朋友圈</button>'+
+ '<button class="appbtn" id="red"><span class="appicon xhs">小红书</span>小红书</button>'+
+ '<button class="appbtn" id="dianping"><span class="appicon dp">点</span>大众点评</button></div>',home,'写评价 / 发帖')
+ on('moments',()=>start('moments'));on('red',()=>start('red'));on('dianping',()=>start('dianping'))
 }
 let index,content,channel
 function draw(){
@@ -148,7 +148,7 @@ function render(step){
  }else if(step===1){
   html+='<p>点图放大，长按大图保存到相册。</p><div class="grid">'+gym.images.map((im,i)=>btn('im'+i,'<img alt="'+esc(im.alt)+'" src="'+esc(im.src)+'">','')).join('')+'</div>'+btn('next','下一步 · 去发布')
  }else html+=channel==='red'?redEntry():momentsEntry()+steps([['chat','回到微信首页'],['compass','点底部「发现」'],['compass','进入「朋友圈」'],['camera','轻点右上角相机，发图文'],['paste','从相册选图片，长按输入框粘贴文案，确认后发表']])
- show(html,dp?identity:step?()=>render(step-1):platform,dp?'大众点评':channel==='red'?'小红书':'朋友圈')
+ show(html,step?()=>render(step-1):identity,dp?'大众点评':channel==='red'?'小红书':'朋友圈')
  if(step===2&&channel==='red'){
   try{history.replaceState(null,'','#red-publish')}catch(e){}
  }
