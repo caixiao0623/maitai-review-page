@@ -170,8 +170,8 @@ function redEntry(){
  if(!/^(https|xhsdiscover):\/\/.+/i.test(gym.red))return btn('missing','打开小红书 App')+'<p>请从桌面打开小红书。</p>'
  if(inWechat)return shortcut('点下方按钮，查看如何从微信跳转到小红书。',
   btn('openRedGuide','打开小红书 App'),'切换浏览器前，请先复制文案、保存图片。')
- const target=android&&!inWechat&&gym.red==='xhsdiscover://home'
-  ?'intent://home#Intent;scheme=xhsdiscover;package=com.xingin.xhs;end':gym.red
+ const target=android&&!inWechat&&gym.red==='xhsdiscover://post'
+  ?'intent://post#Intent;scheme=xhsdiscover;package=com.xingin.xhs;end':gym.red
  return shortcut('备好图文后，点下方按钮跳转到小红书。',
   '<a id="openRed" class="primary" href="'+esc(target)+'">打开小红书 App</a>',
   '若未跳转，请从手机桌面打开小红书。')
