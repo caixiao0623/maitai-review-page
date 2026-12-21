@@ -119,8 +119,7 @@ function home(){
  show('<header><img src="gloves.svg" alt=""><div><small>'+esc(gym.branch)+'</small><h1>'+esc(gym.name)+'</h1><p>'+esc(gym.welcome)+'</p></div></header>'+
  btn('wifi',icon('wifi')+'<div>连接 WiFi<span>复制密码，查看步骤</span></div>','card')+
  '<p class="posthint">点击图标，写评价 / 发帖</p><div class="apps">'+platforms.map(([key,label,file])=>btn(key,'<img class="appicon" alt="" src="'+file+'">'+label,'appbtn')).join('')+'</div>'+
- '<div class="banner">'+icon('gift')+esc(gym.banner)+'</div>'+storeEntry())
- on('store',()=>say('若未打开，请在大众点评搜索「'+document.title+'」'))
+ '<div class="banner">'+icon('gift')+esc(gym.banner)+'</div>')
  on('wifi',()=>enter('wifi'))
  platforms.forEach(([key])=>on(key,()=>enter(key)))
 }
