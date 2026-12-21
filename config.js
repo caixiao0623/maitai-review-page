@@ -1,7 +1,7 @@
 const gym = {
   name:'脉泰拳馆', branch:'天山店', welcome:'欢迎来到拳馆，今天也一起挥汗吧！',
   wifi:'【待填写 WiFi 名称】', password:'【待填写密码】',
-  dianping:'https://m.dianping.com/shopshare/G5ntl3eKdtPfQngg?msource=Appshare2021&utm_source=shop_share&shoptype=45&shopcategoryid=34219&isoversea=0&shareid=m0GHjPgeOO_1797738395', red:'xhsdiscover://post', douyin:'snssdk1128://creation/upload?type=1',
+  dianping:'https://m.dianping.com/shopshare/G5ntl3eKdtPfQngg?msource=Appshare2021&utm_source=shop_share&shoptype=45&shopcategoryid=34219&isoversea=0&shareid=m0GHjPgeOO_1797738395', red:'xhsdiscover://post', douyin:'snssdk1128://studio/create',
   coaches:['Palm','Tongchai','Kaowaot','chadet'],
   features:['地铁站','公用拳套','护腿','绑手带','团课','私教课','浴室','吹风机','糖果'],
   banner:'活动即将推出',

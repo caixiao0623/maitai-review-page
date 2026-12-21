@@ -181,8 +181,8 @@ function douyinEntry(){
  if(inWechat)return shortcut('点下方按钮，查看如何从微信跳转到抖音。',
   btn('openDouyinGuide','打开抖音 App'),'切换浏览器前，请先复制文案、保存图片。')
  const target=android
-  ?'intent://creation/upload?type=1#Intent;scheme=snssdk1128;package=com.ss.android.ugc.aweme;end':gym.douyin
- return shortcut('备好图文后，点下方按钮跳转到抖音发布页。',
+  ?'intent://studio/create#Intent;scheme=snssdk1128;package=com.ss.android.ugc.aweme;end':gym.douyin
+ return shortcut('备好图文后，点下方按钮跳转到抖音拍摄/发布页。',
   '<a id="openDouyin" class="primary" href="'+esc(target)+'">打开抖音 App</a>',
   '若未跳转，请从手机桌面打开抖音，点「+」发布。')
 }
