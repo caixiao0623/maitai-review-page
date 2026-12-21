@@ -43,10 +43,10 @@ const screens={
  home:     {hash:'',             parent:null},
  wifi:     {hash:'#wifi',        parent:'home'},
  post:     {hash:'#post',        parent:'home'},
- moments:  {hash:'#moments',     parent:'post'},
- red:      {hash:'#red-publish', parent:'post'},
- douyin:   {hash:'#douyin',      parent:'post'},
- dianping: {hash:'#dianping',    parent:'post'}
+ moments:  {hash:'#moments',     parent:'home'},
+ red:      {hash:'#red-publish', parent:'home'},
+ douyin:   {hash:'#douyin',      parent:'home'},
+ dianping: {hash:'#dianping',    parent:'home'}
 }
 let activeScreen
 function screenFromURL(){
@@ -66,7 +66,7 @@ function display(screen,restore=false){
  activeScreen=screen
  if(screen==='home')home()
  else if(screen==='wifi')wifi()
- else if(screen==='post')platformMenu()
+ else if(screen==='post')home()
  else if(restore&&screen===channel)render()
  else start(screen)
 }
@@ -118,11 +118,11 @@ document.title=gym.name+'（'+gym.branch+'）'
 function home(){
  show('<header><img src="gloves.svg" alt=""><div><small>'+esc(gym.branch)+'</small><h1>'+esc(gym.name)+'</h1><p>'+esc(gym.welcome)+'</p></div></header>'+
  btn('wifi',icon('wifi')+'<div>连接 WiFi<span>复制密码，查看步骤</span></div>','card')+
- btn('post',icon('edit')+'<div>写评价 / 发帖<span>分享你的训练体验</span></div>','card')+
+ '<p class="posthint">点击图标，写评价 / 发帖</p><div class="apps">'+platforms.map(([key,label,file])=>btn(key,'<img class="appicon" alt="" src="'+file+'">'+label,'appbtn')).join('')+'</div>'+
  '<div class="banner">'+icon('gift')+esc(gym.banner)+'</div>'+storeEntry())
  on('store',()=>say('若未打开，请在大众点评搜索「'+document.title+'」'))
  on('wifi',()=>enter('wifi'))
- on('post',()=>enter('post'))
+ platforms.forEach(([key])=>on(key,()=>enter(key)))
 }
 function wifi(){
  show('<div class="box">WiFi 名称<strong>'+esc(gym.wifi)+'</strong><br>密码<strong>'+esc(gym.password)+'</strong></div>'+btn('copy','复制密码')+
@@ -204,7 +204,7 @@ document.addEventListener('visibilitychange',()=>{
 })
 function showGuide(name){
  document.querySelector('#guide h3').textContent='去浏览器打开'+name
- el('guideText').textContent='在浏览器里，点页面顶部的「打开'+name+' App」。若显示首页，请先点「写评价 / 发帖」→「'+name+'」。'
+ el('guideText').textContent='在浏览器里，点页面顶部的「打开'+name+' App」。若显示首页，请点首页的「'+name+'」图标。'
  el('guide').hidden=false
 }
 function bindLaunch(){
